@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>花事日记 · Plant Diary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Noto+Serif+SC:wght@300;400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- 顶部导航 -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-icon">🌿</span>
+      <div class="brand-text">
+        <span class="brand-name">花事日记</span>
+        <span class="brand-sub">Plant Diary</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span class="date-flavor" id="topDate"></span>
+    </div>
+  </div>
+</header>
+
+<!-- 主布局 -->
+<div class="layout">
+
+  <!-- 左侧：植物列表 -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <span class="sidebar-title">我的花园</span>
+      <button class="btn-add" id="btnAddPlant" title="添加植物">+</button>
+    </div>
+    <div class="plant-list" id="plantList"></div>
+    <div class="preset-wrap" id="presetWrap" hidden>
+      <p class="preset-hint">常见植物 · 点一下添加</p>
+      <div class="preset-grid" id="presetGrid"></div>
+      <div class="custom-row">
+        <input type="text" id="customName" placeholder="自定义名称…" />
+        <button class="btn-confirm" id="btnConfirm">✓</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 右侧：内容 -->
+  <main class="main">
+
+    <!-- 第一行：浇水记录 + 今日概览 -->
+    <div class="content-row">
+
+      <!-- 浇水记录卡 -->
+      <section class="card card-water">
+        <div class="card-label">Watering</div>
+        <h2 class="card-title">今日养护</h2>
+        <div class="selected-row" id="selectedRow">
+          <div class="sel-icon" id="selIcon">�</div>
+          <div class="sel-info">
+            <div class="sel-name" id="selName">选择一株植物</div>
+            <div class="sel-sub" id="selSub">从左侧花园点选</div>
+          </div>
+        </div>
+
+        <!-- 状态选择 -->
+        <div class="status-group">
+          <p class="field-label">植物状态</p>
+          <div class="status-grid" id="statusGrid"></div>
+        </div>
+
+        <!-- 备注 -->
+        <textarea id="noteInput" placeholder="写点养护笔记…"></textarea>
+
+        <!-- 照片 -->
+        <div class="photo-row">
+          <label class="photo-btn" id="photoBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+            拍照
+          </label>
+          <input type="file" id="photoInput" accept="image/*" hidden />
+          <div class="photo-thumb" id="photoThumb" hidden>
+            <img id="thumbImg" alt="" />
+            <button class="thumb-rm" id="thumbRm">×</button>
+          </div>
+        </div>
+
+        <!-- 提交按钮 -->
+        <button class="btn-record" id="btnRecord">
+          <span class="btn-record-icon">💧</span>
+          <span>记录浇水</span>
+        </button>
+      </section>
+
+      <!-- 今日概览卡 -->
+      <section class="card card-today">
+        <div class="card-label">Today</div>
+        <h2 class="card-title">今日一览</h2>
+        <div class="today-stats" id="todayStats"></div>
+        <div class="today-log" id="todayLog"></div>
+      </section>
+
+    </div>
+
+    <!-- 第二行：日历 + 历史 -->
+    <div class="content-row">
+
+      <!-- 日历 -->
+      <section class="card card-calendar">
+        <div class="card-label">Calendar</div>
+        <div class="cal-head">
+          <h2 class="card-title">养护日历</h2>
+          <div class="cal-nav">
+            <button class="nav-btn" id="prevM">‹</button>
+            <span class="cal-ym" id="calYm"></span>
+            <button class="nav-btn" id="nextM">›</button>
+          </div>
+        </div>
+        <div class="weekdays">
+          <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="day-panel" id="dayPanel" hidden>
+          <div class="day-panel-head" id="dayPanelHead"></div>
+          <div class="day-panel-body" id="dayPanelBody"></div>
+        </div>
+      </section>
+
+      <!-- 历史记录 -->
+      <section class="card card-history">
+        <div class="card-label">History</div>
+        <h2 class="card-title">养护记录</h2>
+        <ul class="history-list" id="historyList"></ul>
+        <p class="empty-state" id="emptyState" hidden>
+          <span>�</span><br/>
+          还没有养护记录<br/>去开始你的第一笔记录吧
+        </p>
+        <button class="btn-clear" id="btnClear">清空全部</button>
+      </section>
+
+    </div>
+  </main>
+
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
